@@ -1,0 +1,34 @@
+server:
+  port: ${PORT:5001}
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/momoji}
+      auto-index-creation: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  port: ${PORT:5001}
+  jwt:
+    secret: ${JWT_SECRET:momoji_secret_jwt_token_key_change_this_for_production}
+    expires-in: ${JWT_EXPIRES_IN:8h}
+  cookie-domain: ${COOKIE_DOMAIN:localhost}
+  client-origin: ${CLIENT_ORIGIN:http://localhost:5173}
+  node-env: ${NODE_ENV:development}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+  socketio:
+    port: ${SOCKETIO_PORT:15001}
